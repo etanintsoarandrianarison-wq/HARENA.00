@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Harena 💖</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9acb, #ff5fa2);
+  font-family: 'Comic Sans MS', cursive;
+  overflow-x: hidden;
+  text-align: center;
+  color: white;
+}
+
+/* Cadre principal */
+.container {
+  margin: 60px auto;
+  background: #ff8fcf;
+  padding: 25px;
+  border-radius: 30px;
+  width: 92%;
+  max-width: 550px;
+  box-shadow: 0 0 30px hotpink;
+  animation: pop 0.7s ease;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  text-shadow: 0 0 15px #ff1493;
+}
+
+.big-name {
+  font-size: 3em;
+  letter-spacing: 6px;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 30px white; }
+}
+
+p {
+  font-size: 1.2em;
+  margin: 15px 0;
+}
+
+/* Images */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.photo {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 0 12px pink;
+}
+
+/* Boutons */
+button {
+  background: #ff1493;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 1.1em;
+  color: white;
+  cursor: pointer;
+  margin: 12px;
+  box-shadow: 0 0 15px pink;
+}
+
+/* Bouton OUI qui pulse */
+#yesBtn {
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.12); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.small {
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+/* Fleurs & cœurs flottants */
+.floating {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  animation: floatUp linear infinite;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(-120vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="step1">
+  <h1>🌸 Coucou Harena 🌸</h1>
+
+  <div class="photos">
+    <img src="img1.jpg" class="photo">
+    <img src="img2.jpg" class="photo">
+  </div>
+
+  <p>J’ai préparé quelque chose de spécial… juste pour toi 💗✨</p>
+  <button onclick="nextStep(2)">Commencer 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="step2" style="display:none;">
+  <h1>💐 Avant d’aller plus loin… 💐</h1>
+
+  <div class="photos">
+    <img src="img3.jpg" class="photo">
+    <img src="img4.jpg" class="photo">
+  </div>
+
+  <p>Tu es une personne rare. Ton sourire, ta gentillesse, ton énergie… tout chez toi rend la vie plus belle 🌸💖</p>
+
+  <button onclick="nextStep(3)">Continuer 🌷</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container" id="step3" style="display:none;">
+  <h1>⏳ Attends un peu… ⏳</h1>
+
+  <div class="photos">
+    <img src="img5.jpg" class="photo">
+    <img src="img6.jpg" class="photo">
+  </div>
+
+  <p>Ce que je vais te dire maintenant, je l’ai préparé avec le cœur 💗 Alors prends une petite seconde… 🌸</p>
+
+  <button onclick="nextStep(4)">Je t’écoute 🌹</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="container" id="step4" style="display:none;">
+  <h1>💖 Moment important 💖</h1>
+
+  <div class="photos">
+    <img src="img7.jpg" class="photo">
+    <img src="img8.jpg" class="photo">
+  </div>
+
+  <p>C’est notre première Saint-Valentin ensemble, et j’avais envie qu’elle soit unique, simplement parce que toi tu l’es 🌸💞</p>
+
+  <button onclick="nextStep(5)">Dis-moi… 💕</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="container" id="step5" style="display:none;">
+  <h1>🌹 Veux-tu être ma Valentine ? 🌹</h1>
+
+  <div class="photos">
+    <img src="img9.jpg" class="photo">
+    <img src="img10.jpg" class="photo">
+  </div>
+
+  <button id="yesBtn" onclick="yes()">OUI 💗</button>
+  <button id="noBtn">Non 🙄</button>
+
+  <p class="small">(tu ne peux pas refuser mdrr 😏)</p>
+</div>
+
+<!-- PAGE FINALE -->
+<div class="container" id="step6" style="display:none;">
+  <h1 class="big-name">H A R E N A</h1>
+  
+  <div class="photos">
+    <img src="img7.jpg" class="photo">
+    <img src="img2.jpg" class="photo">
+    <img src="img6.jpg" class="photo">
+    <img src="img8.jpg" class="photo">
+  </div>
+
+  <p>
+    Cette Saint-Valentin est à nous 💖🌸<br>
+    Et honnêtement, je n’aurais pas pu rêver mieux.<br>
+    Merci d’être toi, merci pour chaque sourire,<br>
+    et pour tout ce qui est encore à venir 💞✨
+  </p>
+</div>
+
+<script>
+function nextStep(n){
+  for(let i=1;i<=6;i++){
+    let el=document.getElementById("step"+i);
+    if(el) el.style.display="none";
+  }
+  document.getElementById("step"+n).style.display="block";
+}
+
+function yes(){
+  nextStep(6);
+}
+
+// Bouton NON qui rapetisse / OUI qui grossit
+let noScale=1;
+let yesScale=1;
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+["mouseover","touchstart","click"].forEach(e=>{
+  noBtn.addEventListener(e,ev=>{
+    ev.preventDefault();
+    noScale*=0.75;
+    yesScale*=1.15;
+    noBtn.style.transform=`scale(${noScale})`;
+    yesBtn.style.transform=`scale(${yesScale})`;
+  });
+});
+
+// 🌸💗 Cœurs et fleurs qui flottent en continu
+setInterval(()=>{
+  const item=document.createElement("div");
+  item.className="floating";
+  const symbols=["💖","💗","❤️","🌸","🌷","🌹"];
+  item.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+  const side=Math.random()<0.5?"left":"right";
+  item.style[side]=Math.random()*25+"px";
+
+  item.style.fontSize=Math.random()*25+18+"px";
+  item.style.animationDuration=Math.random()*4+5+"s";
+  item.style.zIndex=Math.random()<0.5?1:3;
+
+  document.body.appendChild(item);
+  setTimeout(()=>item.remove(),9000);
+},300);
+</script>
+
+</body>
+</html>
